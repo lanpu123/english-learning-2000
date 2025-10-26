@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣学英语 2000词</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="min-h-screen bg-gradient-to-br from-purple-600 via-pink-600 to-blue-600 flex items-center justify-center p-4">
+        <div class="max-w-md w-full">
+            <div class="bg-white rounded-3xl shadow-2xl p-8">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full mb-4">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-3xl font-bold text-gray-800 mb-2">趣学英语 2000词</h1>
+                    <p class="text-gray-600">请输入激活密钥开始学习</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">激活密钥</label>
+                        <input type="text" id="licenseInput" placeholder="ELRN-XXXX-XXXX-XXXX" 
+                               class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none font-mono text-center text-lg tracking-wider"
+                               maxlength="19">
+                    </div>
+
+                    <div id="errorMsg" class="hidden items-center gap-2 bg-red-50 border-2 border-red-200 rounded-xl p-3">
+                        <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-sm text-red-700">密钥格式不正确！请检查后重试。</span>
+                    </div>
+
+                    <button onclick="activateApp()" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-4 rounded-xl font-bold text-lg hover:shadow-lg transition-all">
+                        立即激活
+                    </button>
+
+                    <button onclick="generateKey()" class="w-full bg-gray-100 text-gray-700 py-3 rounded-xl font-medium hover:bg-gray-200 transition-all text-sm">
+                        生成测试密钥（仅供演示）
+                    </button>
+                </div>
+
+                <div class="mt-8 pt-6 border-t-2 border-gray-100">
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-2 text-sm text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>2000个高频英语单词</span>
+                        </div>
+                        <div class="flex items-start gap-2 text-sm text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>10关游戏化闯关系统</span>
+                        </div>
+                        <div class="flex items-start gap-2 text-sm text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>中英混合故事阅读</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-white/10 backdrop-blur-sm rounded-xl p-4 text-white text-center">
+                <p class="text-sm">💡 可以试用前2个故事，激活后解锁全部功能</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="homePage" class="hidden min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 p-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                        <div>
+                            <h1 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                                趣学英语 2000词
+                            </h1>
+                            <p class="text-sm text-gray-500">已激活 ✓</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl p-6 cursor-pointer transform hover:scale-105 transition-all shadow-lg text-white">
+                    <svg class="w-10 h-10 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <h2 class="text-xl font-bold mb-2">📚 故事阅读</h2>
+                    <p class="text-purple-100 text-sm">中英混合故事，轻松记单词</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl p-6 cursor-pointer transform hover:scale-105 transition-all shadow-lg text-white">
+                    <svg class="w-10 h-10 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15.536a5 5 0 001.414 1.414m2.828-9.9a9 9 0 0112.728 0M12 12h.01"></path>
+                    </svg>
+                    <h2 class="text-xl font-bold mb-2">🔤 学音标</h2>
+                    <p class="text-blue-100 text-sm">48个国际音标</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-orange-500 to-red-500 rounded-xl p-6 cursor-pointer transform hover:scale-105 transition-all shadow-lg text-white">
+                    <svg class="w-10 h-10 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                    <h2 class="text-xl font-bold mb-2">🎴 单词卡</h2>
+                    <p class="text-orange-100 text-sm">复习已学单词</p>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-white rounded-2xl shadow-lg p-6 text-center">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">🎯 2000词闯关挑战</h2>
+                <p class="text-gray-600">激活成功！开始你的英语学习之旅吧！</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateKey() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            const randomString = (length) => {
+                let result = '';
+                for (let i = 0; i < length; i++) {
+                    result += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return result;
+            };
+            const key = `ELRN-${randomString(4)}-${randomString(4)}-${randomString(4)}`;
+            document.getElementById('licenseInput').value = key;
+            document.getElementById('errorMsg').classList.add('hidden');
+        }
+
+        function activateApp() {
+            const key = document.getElementById('licenseInput').value.trim().toUpperCase();
+            const keyPattern = /^ELRN-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+            
+            if (!keyPattern.test(key)) {
+                document.getElementById('errorMsg').classList.remove('hidden');
+                document.getElementById('errorMsg').classList.add('flex');
+                return;
+            }
+            
+            document.body.children[0].classList.add('hidden');
+            document.getElementById('homePage').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
